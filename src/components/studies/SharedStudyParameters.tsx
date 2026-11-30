@@ -44,30 +44,52 @@ const ParameterControl: React.FC<ParameterControlProps> = ({ parameter, paramete
 };
 
 const SharedStudyParameters: React.FC<SharedStudyParametersProps> = ({ study, isOwner, userId }) => {
+  // SF-SKAT counts each cohort's individuals from its prepared data
+  const askNumInds = study.study_type !== "SF-SKAT";
+
   return (
     <Row className="p-3 text-start">
-      {study.participants.map((participant: string, index: number) =>
-        index !== 0 ? (
+      {study.participants.map((participant: string, index: number) => {
+        if (index === 0) return null;
+        const displayName = study["display_names"][participant];
+        const editable = userId === participant;
+        const personalParameters = study.personal_parameters[participant];
+        // the API sends the participant's own PRINT_LOGS only
+        const printLogs = personalParameters?.PRINT_LOGS;
+        return (
           <React.Fragment key={participant}>
-            <Form.Label column htmlFor={`NUM_INDS${participant}`} className="col-form-label">
-              Number of Individuals for {study["display_names"][participant]}
-            </Form.Label>
-            <Col sm="3">
-              <Form.Control
-                type="number"
-                id={`NUM_INDS${participant}`}
-                name={`NUM_INDS${participant}`}
-                defaultValue={study.personal_parameters[participant]?.NUM_INDS?.value}
-                disabled={userId !== participant}
-                required
-              />
-            </Col>
-            <p className="mt-1 text-start text-muted">
-              Number of Individuals/Rows in {study["display_names"][participant]}'s Data
-            </p>
+            {askNumInds && (
+              <>
+                <Form.Label column htmlFor={`NUM_INDS${participant}`} className="col-form-label">
+                  Number of Individuals for {displayName}
+                </Form.Label>
+                <Col sm="3">
+                  <Form.Control
+                    type="number"
+                    id={`NUM_INDS${participant}`}
+                    name={`NUM_INDS${participant}`}
+                    defaultValue={personalParameters?.NUM_INDS?.value}
+                    disabled={!editable}
+                    required
+                  />
+                </Col>
+                <p className="mt-1 text-start text-muted">Number of Individuals/Rows in {displayName}'s Data</p>
+              </>
+            )}
+            {printLogs && editable && (
+              <>
+                <Form.Label column htmlFor="PRINT_LOGS" className="col-form-label">
+                  {printLogs.name} for {displayName}
+                </Form.Label>
+                <Col sm="3">
+                  <ParameterControl parameter={printLogs} parameterName="PRINT_LOGS" disabled={false} />
+                </Col>
+                <p className="mt-1 text-start text-muted">{printLogs.description}</p>
+              </>
+            )}
           </React.Fragment>
-        ) : null
-      )}
+        );
+      })}
       {!isOwner && (
         <p>
           <b>Note: Only the creator of the study can edit the Shared Study Parameters.</b>

@@ -172,27 +172,40 @@ const TabContent: React.FC<TabContentProps> = ({ activeTab, tabType }) => {
                 </a>
                 ) locally to produce a <code>prepared/</code> directory: Cohort A runs{" "}
                 <code>secure-rvas prepare --party 1</code> and shares the resulting{" "}
-                <code>public_variants.tsv</code> lists with Cohort B, who then runs{" "}
-                <code>secure-rvas prepare --party 2</code> with them. The absolute path you register with sfkit
+                <code>public_variants.tsv</code> with Cohort B, who then runs{" "}
+                <code>secure-rvas prepare --party 2</code> with it. The absolute path you register with sfkit
                 should be the directory that <i>contains</i> <code>prepared/</code> (i.e. the tool's{" "}
                 <code>run_dir</code>). It must be writable, as the results are stored next to{" "}
-                <code>prepared/</code>, and it must contain, for every configured ancestry and chromosome:
+                <code>prepared/</code> (in <code>secure/&lt;ancestry&gt;/maf&lt;threshold&gt;/</code>, once for each
+                of the Global Max Minor Allele Frequencies), and it must contain, for every configured ancestry and
+                chromosome:
                 <ul>
                   <li>
                     <code>prepared/&lt;ancestry&gt;/chr&lt;chromosome&gt;/genes.txt</code> and{" "}
                     <code>block_sizes.txt</code> - the gene panel and per-gene variant counts for that chromosome.
                   </li>
                   <li>
-                    <code>prepared/&lt;ancestry&gt;/chr&lt;chromosome&gt;/A/{"{"}cov.txt,pheno.txt{"}"}</code> and{" "}
-                    <code>A/geno/</code> for whichever participant is registered as Cohort A.
+                    <code>prepared/&lt;ancestry&gt;/chr&lt;chromosome&gt;/A/geno/</code> for whichever participant is
+                    registered as Cohort A, or <code>B/geno/</code> and <code>B/private/</code> for whichever
+                    participant is registered as Cohort B.
                   </li>
                   <li>
-                    <code>prepared/&lt;ancestry&gt;/chr&lt;chromosome&gt;/B/{"{"}cov.txt,pheno.txt{"}"}</code>,{" "}
-                    <code>B/geno/</code> and <code>B/private/</code> for whichever participant is registered as Cohort
-                    B.
+                    <code>A/{"{"}cov.txt,pheno.txt{"}"}</code> (or <code>B/...</code>), with one row per individual,
+                    under the first configured chromosome only. Both files must have the same number of rows, and
+                    as many columns as the Covariate Columns and Phenotype Columns in the Study Parameters.
+                  </li>
+                  <li>
+                    <code>A/allele_counts.txt</code> (or <code>B/allele_counts.txt</code> and{" "}
+                    <code>B/private_allele_counts.txt</code>), your cohort's allele counts per gene, and{" "}
+                    <code>A/cohort_size.txt</code> (or <code>B/...</code>) under the first configured chromosome,
+                    from which the Global Max Minor Allele Frequencies are applied. Data prepared by a secure-rvas
+                    version without <code>global_max_maf</code> lacks them and must be prepared again.
                   </li>
                 </ul>
-                The auxiliary participant (CP0) does not register any data.
+                If the links that <code>secure-rvas prepare</code> writes from <code>prepared/</code> into{" "}
+                <code>cache/prepared/</code> cannot be followed (e.g. because <code>run_dir</code> is mounted at
+                another path inside Docker), sfkit reads <code>cache/prepared/</code> directly. The auxiliary
+                participant (CP0) does not register any data.
               </div>
             </div>
           </div>
