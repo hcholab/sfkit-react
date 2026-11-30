@@ -27,8 +27,8 @@ ARG BUILD_VERSION=latest
 
 RUN echo "{\"appVersion\": \"$APP_VERSION\", \"buildVersion\": \"$BUILD_VERSION\"}" > dist/version
 
-#    cgr.dev/chainguard/nginx:latest on 08/14/2026
-FROM cgr.dev/chainguard/nginx@sha256:d826cd7cff4e5a8f9477e685696cbddb47c33df1b8dc22c7d581e16ff70e44aa
+# 11/28/2026
+FROM cgr.dev/chainguard/nginx:latest@sha256:d239032a6d1b60f24b60dc3366fcd4130e27b1a8f6c0c112c234b88db09755b9
 
 COPY --from=build /app/nginx.default.conf /etc/nginx/conf.d/
 COPY --from=build /app/dist /usr/share/nginx/html/
