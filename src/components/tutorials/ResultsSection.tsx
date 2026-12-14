@@ -57,6 +57,13 @@ const ResultsSection: React.FC<SectionProps> = ({ activeTab, setActiveTab }) => 
             </div>
 
             <div
+              className={`container tab-pane fade ${activeTab === "data-sftractor" ? "show active" : ""}`}
+              id="results-sftractor"
+            >
+              <p className="text-center text-muted">Example results for the SF-Tractor workflow are not available yet.</p>
+            </div>
+
+            <div
               className={`container tab-pane fade ${activeTab === "data-sfpca" ? "show active" : ""}`}
               id="results-sfpca"
             >

@@ -58,6 +58,8 @@ const InstructionArea: React.FC<Props> = ({
   const { checkNatType, isSymmetricNat, isCheckingNatType } = useCheckNatType();
   const getHeaders = useGenerateAuthHeaders();
   const plotSrcRef = useRef("");
+  // SF-Tractor only produces a results table per data party, without a plot
+  const showPlot = showManhattanDiv && studyType !== "SF-GWAS-TRACTOR";
 
   const fetchPlotFile = useCallback(async () => {
     try {
@@ -85,10 +87,10 @@ const InstructionArea: React.FC<Props> = ({
   }, [apiBaseUrl, study_id, getHeaders]);
 
   useEffect(() => {
-    if ((userId || auth_key) && showManhattanDiv && !plotSrcRef.current) {
+    if ((userId || auth_key) && showPlot && !plotSrcRef.current) {
       fetchPlotFile();
     }
-  }, [showManhattanDiv, fetchPlotFile, userId, auth_key]);
+  }, [showPlot, fetchPlotFile, userId, auth_key]);
 
   const handleDownloadResults = async () => {
     try {
@@ -425,7 +427,7 @@ const InstructionArea: React.FC<Props> = ({
                       )}
                     </button>
                   )}
-                  {showManhattanDiv && (
+                  {showPlot && (
                     <div className="mt-2">
                       {isFetchingPlot ? (
                         <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>

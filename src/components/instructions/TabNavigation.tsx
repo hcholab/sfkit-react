@@ -13,6 +13,7 @@ const TabNavigation: React.FC<TabNavigationProps> = ({ activeTab, setActiveTab, 
   const workflowTabs = [
     { id: "data-mpcgwas", label: "MPC-GWAS workflow" },
     { id: "data-sfgwas", label: "SF-GWAS workflow" },
+    { id: "data-sftractor", label: "SF-Tractor workflow" },
     { id: "data-sfpca", label: "SF-PCA workflow" },
     { id: "data-sfrelate", label: "SF-Relate workflow" },
     { id: "data-sfskat", label: "SF-SKAT workflow" },

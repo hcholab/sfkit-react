@@ -116,6 +116,31 @@ const Workflows: React.FC = () => {
         )}
 
         <div>
+          <h4 className="my-4 fw-normal">SF-Tractor</h4>
+          <p>
+            SF-Tractor is a secure and federated version of{" "}
+            <a
+              className="text-decoration-none"
+              href="https://github.com/Atkinson-Lab/Tractor"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Tractor
+            </a>
+            , a local-ancestry-aware association test for two-way admixed cohorts. It builds on SF-GWAS and computes
+            all statistics with the same secure multiparty computation (MPC) and homomorphic encryption (HE)
+            techniques, so that each input dataset remains with its data holder. For each SNP, it fits one Tractor
+            model, regressing the phenotype on the covariates, the principal components, the local ancestry count, and
+            the ancestry-specific allele dosages, which yields separate effect size estimates for the two ancestries.
+          </p>
+
+          <p>
+            Each user provides the same input dataset as for SF-GWAS, along with local ancestry information obtained
+            with RFMix and Tractor's preprocessing, and receives a table of ancestry-specific association statistics.
+          </p>
+        </div>
+
+        <div>
           <h3 className="mt-5 my-4">Principal Component Analysis (PCA)</h3>
           <p>
             PCA is a standard algorithm for dimensionality reduction. In genetics, PCA is commonly applied to the

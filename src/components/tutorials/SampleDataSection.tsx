@@ -75,6 +75,12 @@ const SampleDataSection: React.FC<SectionProps> = ({ activeTab, setActiveTab }) 
             </div>
           </div>
           <div
+            className={`container tab-pane fade ${activeTab === "data-sftractor" ? "show active" : ""}`}
+            id="data-sftractor"
+          >
+            <p className="text-center text-muted">Sample data for the SF-Tractor workflow is not available yet.</p>
+          </div>
+          <div
             className={`container tab-pane fade ${activeTab === "data-sfgwas-lmm" ? "show active" : ""}`}
             id="data-sfgwas-lmm"
           >

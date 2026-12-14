@@ -74,6 +74,15 @@ const SetUpYourStudySection: React.FC<SectionProps> = ({ activeTab, setActiveTab
               </div>
             </div>
 
+            <div
+              className={`tab-pane fade ${activeTab === "data-sftractor" ? "show active" : ""}`}
+              id="parameters-sftractor"
+            >
+              <p className="text-center text-muted mt-2">
+                Example parameters for the SF-Tractor workflow are not available yet.
+              </p>
+            </div>
+
             <div className={`tab-pane fade ${activeTab === "data-sfpca" ? "show active" : ""}`} id="parameters-sfpca">
               <div className="row justify-content-center mt-2">
                 <div className="col-md-6">
